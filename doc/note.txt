@@ -8,7 +8,6 @@ fitur:
 filter dashboard:
 - from date (default: today)
 - to data (default: today)
-
 - role: admin and user (gunakan select option)
 - access: read, update, delete, import, export (tidak jadi take down) (gunakan check box)
 - select option gender: Male, Female dan None (gunakan check box)
@@ -21,20 +20,6 @@ diagram dashboard:
 - Chart.js Bar horizontal Chart => Access: if(role administrator) Then data 0 Else 
 - Chart.js Doughnut Chart => Gender: Male, Female, None
 - Chart.js Bar Chart => Age: < 18 and >= 18
-
-page logs filter:
-- from date (default: today)
-- to data (default: today)
-- user_code
-
-page logs table:
-timestamp
-username
-role
-url
-req method
-action
-IP
 
 ---
 
@@ -50,19 +35,15 @@ munculkan msg alert success or error
 
 ---
 
-index fixing:
-- form date required
-- to date required
+dashboard fixing:
 - buat diagram baru age per month Male: legend => < 18 and >= 18 (pending)
 - buat diagram baru age per month Female: legend => < 18 and >= 18 (pending)
 - buat diagram baru age per month None: legend => < 18 and >= 18 (pending)
-- implementasi table dengan gridjs
-
----
 
 implementasi option log output.log
 
----
-
 todo: (23 Nov 26)
 - migrate grid.js ke datatable.js
+
+todo: (24 Nov 26)
+- buat file init_db.py untuk inisiasi database secara interaktif
