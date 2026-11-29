@@ -40,10 +40,14 @@ dashboard fixing:
 - buat diagram baru age per month Female: legend => < 18 and >= 18 (pending)
 - buat diagram baru age per month None: legend => < 18 and >= 18 (pending)
 
-implementasi option log output.log
+implementasi option log di config untuk hasilkan file output.log
 
 todo: (23 Nov 26)
 - migrate grid.js ke datatable.js
 
-todo: (24 Nov 26)
-- buat file init_db.py untuk inisiasi database secara interaktif
+---
+
+todo: (30 Nov 2026)
+- buat file docker-compose.yml untuk deploy dan run UMS_fastAPI
+- buat file docker-compose-with-postgre.yml untuk deploy dan run UMS_fastAPI
+- select 1 admin user jika ada tampilkan halaman login jika tidak ada maka redirect ke halaman register admin
