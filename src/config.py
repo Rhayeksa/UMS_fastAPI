@@ -35,12 +35,13 @@ JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
 JWT_ACCESS_TOKEN_EXPIRE_HOURS = os.getenv("JWT_ACCESS_TOKEN_EXPIRE_HOURS", 1)
 
 # PostgreSQL
-POSTGRES_USERNAME = os.getenv("POSTGRES_USERNAME", "root")
-POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD", "root")
+POSTGRES_USERNAME = os.getenv("POSTGRES_USERNAME", "postgres")
+POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD", "postgres")
 POSTGRES_HOST = os.getenv("POSTGRES_HOST", "127.0.0.1")
 POSTGRES_PORT = os.getenv("POSTGRES_PORT", "5432")
 POSTGRES_DB = os.getenv("POSTGRES_DB", "postgres")
-POSTGRES_SCHEMA = os.getenv("POSTGRES_SCHEMA", "public")
+# POSTGRES_SCHEMA = os.getenv("POSTGRES_SCHEMA", "public")
+POSTGRES_SCHEMA = os.getenv("POSTGRES_SCHEMA", "ums_fastapi")
 POSTGRES_SSL_MODE = os.getenv("POSTGRES_SSL_MODE", "").lower()
 url = f"postgresql+psycopg2://{POSTGRES_USERNAME}:{urllib.parse.quote_plus(POSTGRES_PASSWORD)}@{POSTGRES_HOST}:{POSTGRES_PORT}/{POSTGRES_DB}"
 if POSTGRES_SSL_MODE in ("require", "verify-ca", "verify-full"):
