@@ -6,14 +6,10 @@ from src.config import POSTGRES_SCHEMA, logger, session
 
 
 def f():
+    parser = argparse.ArgumentParser(description="Script initial database")
+    parser.add_argument("--force", action="store_true", help="Force initial database")
+    args = parser.parse_args()
     try:
-        # buat param CLI --foo
-        parser = argparse.ArgumentParser(description="Script initial database")
-        parser.add_argument(
-            "--force", action="store_true", help="Force initial database"
-        )
-        args = parser.parse_args()
-
         q = (
             session.execute(
                 text(
@@ -165,7 +161,3 @@ def f():
 
 
 f()
-
-# flow
-# jika sudah ada schema maka end dengan msg schema sudah ada
-# jika tidak ada schema buat schema dan table2 yang dibutuhkan
