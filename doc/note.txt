@@ -50,4 +50,4 @@ todo: (23 Nov 26)
 todo: (30 Nov 2026)
 - buat file docker-compose.yml untuk deploy dan run UMS_fastAPI
 - buat file docker-compose-with-postgre.yml untuk deploy dan run UMS_fastAPI
-- select 1 admin user jika ada tampilkan halaman login jika tidak ada maka redirect ke halaman register admin
+- select 1 admin user jika ada tampilkan halaman login jika tidak ada maka redirect ke halaman register admin (in progress)
