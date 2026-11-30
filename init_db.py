@@ -48,11 +48,12 @@ def f():
         session.execute(
             text(
                 f"""
-                CREATE UNIQUE INDEX idx_role_active ON {POSTGRES_SCHEMA}.role (name)
+                CREATE UNIQUE INDEX idx_role_active ON {POSTGRES_SCHEMA}.role (created_at, name)
                 WHERE deleted_at IS NULL
                 """
             )
         )
+        # insert role: admin dan user
 
         session.execute(
             text(
@@ -70,11 +71,12 @@ def f():
         session.execute(
             text(
                 f"""
-                CREATE UNIQUE INDEX idx_gender_active ON {POSTGRES_SCHEMA}.gender (name)
+                CREATE UNIQUE INDEX idx_gender_active ON {POSTGRES_SCHEMA}.gender (created_at, name)
                 WHERE deleted_at IS NULL
                 """
             )
         )
+        # insert gender: Pria dan Wanita
 
         session.execute(
             text(
@@ -93,7 +95,7 @@ def f():
         session.execute(
             text(
                 f"""
-                CREATE UNIQUE INDEX idx_image_active ON {POSTGRES_SCHEMA}.image (image_group)
+                CREATE UNIQUE INDEX idx_image_active ON {POSTGRES_SCHEMA}.image (created_at, image_group)
                 WHERE deleted_at IS NULL
                 """
             )
@@ -110,7 +112,7 @@ def f():
                     , age SMALLINT
                     , role_id INT NOT NULL REFERENCES {POSTGRES_SCHEMA}.role(role_id)
                     , gender_id INT NOT NULL REFERENCES {POSTGRES_SCHEMA}.gender(gender_id)
-                    , image_id  INT NOT NULL REFERENCES {POSTGRES_SCHEMA}.image(image_id)
+                    , image_id  INT REFERENCES {POSTGRES_SCHEMA}.image(image_id)
                     , created_at TIMESTAMP NOT NULL
                     , updated_at TIMESTAMP NOT NULL
                     , deleted_at TIMESTAMP
@@ -121,7 +123,7 @@ def f():
         session.execute(
             text(
                 f"""
-                CREATE UNIQUE INDEX idx_user_active ON {POSTGRES_SCHEMA}.user (name, age)
+                CREATE UNIQUE INDEX idx_user_active ON {POSTGRES_SCHEMA}.user (created_at, name, age)
                 WHERE deleted_at IS NULL
                 """
             )
@@ -148,7 +150,7 @@ def f():
         session.execute(
             text(
                 f"""
-                CREATE UNIQUE INDEX idx_log_active ON {POSTGRES_SCHEMA}.log (log_timestamp, user_id)
+                CREATE UNIQUE INDEX idx_log_active ON {POSTGRES_SCHEMA}.log (created_at, log_timestamp, user_id)
                 WHERE deleted_at IS NULL
                 """
             )
