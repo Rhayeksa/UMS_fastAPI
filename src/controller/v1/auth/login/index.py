@@ -4,6 +4,7 @@ from fastapi import APIRouter, Body, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 
 from src.config import templates
+from src.logic.v1.user.get_all import f as user_get_all
 from src.logic.v1.user.login import f as login
 from src.urls import v1_login
 from src.util.v1.exception_handlers import http_code_500
@@ -28,6 +29,9 @@ async def f(request: Request):
     #     return RedirectResponse(url="/")
     try:
         # select 1 admin user jika ada tampilkan halaman login jika tidak ada maka redirect ke halaman register
+        data = await user_get_all()
+        data = json.loads(data.body)
+
         return templates.TemplateResponse(
             request=request, name="page/v1/auth/login.html", context={}
         )
