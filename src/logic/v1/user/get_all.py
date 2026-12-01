@@ -103,11 +103,13 @@ async def f(
             .mappings()
             .fetchall()
         )
+        session.commit()
         return response(
             code=200,
             data=data,
             page=pagination(page_size=page_size, current_page=page_num),
         )
     except Exception:  # noqa: BLE001
+        session.rollback()
         logger.exception("\nError 500 | Internal Server Error")
         return response(code=500)
