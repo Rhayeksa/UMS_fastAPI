@@ -6,7 +6,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Resp
 from src.config import templates
 from src.logic.v1.user.get_all import f as user_get_all
 from src.logic.v1.user.login import f as login
-from src.urls import v1_login
+from src.urls import v1_login, v1_register
 from src.util.v1.exception_handlers import http_code_500
 from src.util.v1.rate_limiter import limiter
 from src.util.v1.response import f as response
@@ -28,10 +28,12 @@ async def f(request: Request):
     # if token and not isinstance(payload, str):
     #     return RedirectResponse(url="/")
     try:
-        # select 1 admin user jika ada tampilkan halaman login jika tidak ada maka redirect ke halaman register
-        data = await user_get_all()
-        data = json.loads(data.body)
-
+        res = await user_get_all(page_size=1, page_num=1, role_id=1)
+        res = json.loads(res.body)
+        if res["status_code"] == 500:
+            raise Exception  # noqa: TRY002
+        if not res["data"]:
+            return RedirectResponse(url=v1_register)
         return templates.TemplateResponse(
             request=request, name="page/v1/auth/login.html", context={}
         )

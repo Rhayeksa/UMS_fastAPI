@@ -1,5 +1,4 @@
 from sqlalchemy import text
-from typer import Option
 
 from src.config import POSTGRES_SCHEMA, logger, session
 from src.util.v1.pagination import f as pagination
@@ -18,9 +17,6 @@ async def f(
     page_num: int | None = None,
     page_size: int | None = None,
 ):
-    print(x_access_token)
-    print(username)
-    print(age_max)
     page_size = 5 if page_size is None else page_size
     page_num = 1 if page_num is None else page_num
     if page_num < 1 or page_size < 1:
@@ -55,13 +51,6 @@ async def f(
                 code=401,
                 message="Your session has expired. Please log in again.",
             )
-    # age_condition = ""
-    # if age == ">= 18":
-    #     age_condition = f"AND u.age {age}"
-    # elif age == "< 18":
-    #     age_condition = "AND u.age < 18"
-    # if age:
-    #     age_condition = f"AND u.age {age}"
     try:
         data = (
             session.execute(
@@ -114,12 +103,11 @@ async def f(
             .mappings()
             .fetchall()
         )
-        print(data)
         return response(
             code=200,
             data=data,
-            page=pagination(page_size=page_size, currentPage=page_num),
+            page=pagination(page_size=page_size, current_page=page_num),
         )
     except Exception:  # noqa: BLE001
-        # logger.exception("\nError 500 | Internal Server Error")
+        logger.exception("\nError 500 | Internal Server Error")
         return response(code=500)

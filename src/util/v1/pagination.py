@@ -1,10 +1,10 @@
 import math
 
 
-def f(pageSize: int, currentPage: int, totalData: int = 0):
+def f(page_size: int, current_page: int, total_data: int = 0):
     return {
-        "pageSize": pageSize,
-        "totalData": totalData if totalData else None,
-        "totalPage": math.ceil(totalData/pageSize) if totalData else None,
-        "currentPage": currentPage
+        "pageSize": page_size,
+        "totalData": total_data if total_data else None,
+        "totalPage": math.ceil(total_data/page_size) if total_data else None,
+        "currentPage": current_page
     }
