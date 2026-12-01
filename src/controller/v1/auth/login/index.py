@@ -35,7 +35,9 @@ async def f(request: Request):
         if not res.get("data"):
             return RedirectResponse(url=v1_register)
         return templates.TemplateResponse(
-            request=request, name="page/v1/auth/login.html", context={}
+            request=request,
+            name="page/v1/auth/login.html",
+            context={},
         )
     except Exception as e:  # noqa: BLE001
         return await http_code_500(request, e)
