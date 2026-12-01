@@ -47,7 +47,7 @@ todo: (23 Nov 26)
 
 ---
 
-todo: (30 Nov 2026)
+todo: [now]
 - buat file docker-compose.yml untuk deploy dan run UMS_fastAPI
 - buat file docker-compose-with-postgre.yml untuk deploy dan run UMS_fastAPI
-- buat insert role dan gender pada init_db.py
+- rapikan UI register
