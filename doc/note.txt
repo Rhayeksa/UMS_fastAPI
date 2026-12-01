@@ -50,4 +50,5 @@ todo: (23 Nov 26)
 todo: [now]
 - buat file docker-compose.yml untuk deploy dan run UMS_fastAPI
 - buat file docker-compose-with-postgre.yml untuk deploy dan run UMS_fastAPI
-- rapikan UI register
+- rapikan UI register (in progress)
+- deploy to `vercel`
