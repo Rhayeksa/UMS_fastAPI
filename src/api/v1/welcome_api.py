@@ -24,8 +24,8 @@ res_500 = {
 }
 res_504 = {
     "detail": "Request processing time exceeded limit",
-    "timeout_seconds": 1,
-    "processing_time": 1.001,
+    "timeout_seconds": 1.5,
+    "processing_time": 1.501,
 }
 
 
@@ -48,7 +48,7 @@ res_504 = {
         },
     },
 )
-@timeout(1.0)
+@timeout(1.5)
 async def f():
     try:
         # x = 3 / 0
