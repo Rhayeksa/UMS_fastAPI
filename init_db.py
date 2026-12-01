@@ -1,4 +1,5 @@
 import argparse
+from datetime import datetime
 
 from sqlalchemy import text
 
@@ -9,6 +10,7 @@ def f():
     parser = argparse.ArgumentParser(description="Script initial database")
     parser.add_argument("--force", action="store_true", help="Force initial database")
     args = parser.parse_args()
+    created_at = updated_at = datetime.now()
     try:
         q = (
             session.execute(
@@ -20,7 +22,6 @@ def f():
                     """
                 ),
                 {"schema": POSTGRES_SCHEMA},
-                # {"schema": "public"},
             )
             .mappings()
             .fetchone()
@@ -53,7 +54,34 @@ def f():
                 """
             )
         )
-        # insert role: admin dan user
+        role_input = ["admin", "user"]
+        role = []
+        for i in role_input:
+            role.append(
+                {
+                    "name": i,
+                    "created_at": created_at,
+                    "updated_at": updated_at,
+                },
+            )
+        session.execute(
+            text(
+                f"""
+                INSERT INTO {POSTGRES_SCHEMA}.role(
+                    "name"
+                    , created_at
+                    , updated_at
+                )
+                VALUES
+                (
+                    :name
+                    , :created_at
+                    , :updated_at
+                )
+                """
+            ),
+            role,
+        )
 
         session.execute(
             text(
@@ -76,7 +104,34 @@ def f():
                 """
             )
         )
-        # insert gender: Pria dan Wanita
+        gender_input = ["Pria", "Wanita"]
+        gender = []
+        for i in gender_input:
+            gender.append(
+                {
+                    "name": i,
+                    "created_at": created_at,
+                    "updated_at": updated_at,
+                },
+            )
+        session.execute(
+            text(
+                f"""
+                INSERT INTO {POSTGRES_SCHEMA}.gender(
+                    "name"
+                    , created_at
+                    , updated_at
+                )
+                VALUES
+                (
+                    :name
+                    , :created_at
+                    , :updated_at
+                )
+                """
+            ),
+            gender,
+        )
 
         session.execute(
             text(
