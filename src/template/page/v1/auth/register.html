@@ -17,8 +17,54 @@
           hx-vals="js:{gender: document.getElementById('gender').value || null}"
           class="row g-3"
         >
+          {% if is_init_admin %}
+          <div class="col-12 text-center">
+            <span class="h5 font-monospace">Initial Admin</span>
+          </div>
+          {% endif %}
           <div class="col-12">
-            <span class="h3 text-decoration-underline fst-italic">Profile</span>
+            <span class="h3 text-decoration-underline font-monospace">Access</span>
+          </div>
+          <div class="col-12 {% if is_init_admin%}d-none{% endif %}">
+            <label for="role" class="form-label">
+              Role<span class="text-danger ms-1">*</span>
+            </label>
+            <select
+              id="role"
+              name="role"
+              class="form-select form-control"
+              aria-label="select role user"
+            >
+            <!-- if is_init_admin maka option hanya admin -->
+              <option value="" selected>-</option>
+              <option value="user">User</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="username" class="form-label">
+              Username<span class="text-danger ms-1">*</span>
+            </label>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              class="form-control"
+            />
+          </div>
+          <div class="col-md-6">
+            <label for="password" class="form-label">
+              Password <span class="text-danger">*</span>
+            </label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              class="form-control"
+            />
+          </div>
+          <div class="col-12">
+            <span class="h3 text-decoration-underline font-monospace">Profile</span>
           </div>
           <div class="col-12">
             <label for="name" class="form-label">
@@ -38,9 +84,8 @@
               id="age"
               name="age"
               type="number"
-              min="1"
+              min="0"
               max="250"
-              value="1"
               class="form-control"
             />
           </div>
@@ -56,31 +101,6 @@
               <option value="M">Male</option>
               <option value="F">Female</option>
             </select>
-          </div>
-          <div class="col-12">
-            <span class="h3 text-decoration-underline fst-italic">Access</span>
-          </div>
-          <div class="col-md-6">
-            <label for="username" class="form-label">
-              Username <span class="text-danger">*</span>
-            </label>
-            <input
-              id="username"
-              name="username"
-              type="text"
-              class="form-control"
-            />
-          </div>
-          <div class="col">
-            <label for="password" class="form-label">
-              Password <span class="text-danger">*</span>
-            </label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              class="form-control"
-            />
           </div>
           <div class="col-12 text-end">
             <button id="btn-submit" type="submit" class="btn btn-primary">
