@@ -32,7 +32,7 @@ async def f(request: Request):
         res = json.loads(res.body)
         if res["status_code"] == 500:
             raise Exception  # noqa: TRY002
-        if not res["data"]:
+        if not res.get("data"):
             return RedirectResponse(url=v1_register)
         return templates.TemplateResponse(
             request=request, name="page/v1/auth/login.html", context={}
