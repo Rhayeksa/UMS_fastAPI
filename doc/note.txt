@@ -46,5 +46,3 @@ implementasi option log di config untuk hasilkan file output.log
 
 todo: [now]
 - register => insert new or init user
-- buat file docker-compose.yml untuk deploy dan run UMS_fastAPI (in progress)
-- buat file docker-compose-with-db.yml untuk deploy dan run UMS_fastAPI (in progress)
