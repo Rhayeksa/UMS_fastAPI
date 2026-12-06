@@ -46,3 +46,9 @@ implementasi option log di config untuk hasilkan file output.log
 
 todo: [now]
 - register => insert new or init user
+- user => list user
+- user => add new user
+- user => detail user
+- user => update user
+- user => delete user
+- log => list log
