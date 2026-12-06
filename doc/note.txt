@@ -48,4 +48,3 @@ todo: [now]
 - register => insert new or init user
 - buat file docker-compose.yml untuk deploy dan run UMS_fastAPI
 - buat file docker-compose-with-postgre.yml untuk deploy dan run UMS_fastAPI
-- deploy to `vercel`
