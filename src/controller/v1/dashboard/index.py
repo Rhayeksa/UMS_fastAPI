@@ -68,8 +68,13 @@ async def f(request: Request):
                     },
                 ],
                 "data": {
-                    # "latest_user_regist": latest_user_regist,
+                    "role": [],
+                    "gender": [],
+                    "age": [],
+                    "gender_per_month": [],
+                    "age_per_month": [],
                     "latest_user_regist": [],
+                    # "latest_user_regist": latest_user_regist,
                 }
             },
         )
