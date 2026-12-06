@@ -6,14 +6,14 @@
     href="{{ url_for('static', path='/use-bootstrap-select-2.2.1/dist/use-bootstrap-select.min.css') }}"
 >
 <link
-  rel="stylesheet"
-  href="{{ url_for('static', path='/gridjs-6.2.0/dist/theme/mermaid.min.css') }}"
+    rel="stylesheet"
+    href="{{ url_for('static', path='/DataTables/datatables.min.css') }}"
 />
 {% endblock %}
 
 {% block apps %}
 {% include "components/v1/navbar.html"%}
-<div class="container-fluid pt-4" style="padding-bottom: 100px;">
+<div class="container-fluid pt-4 pb-5">
     {% include "components/v1/breadcrumb.html" %}
     <div class="row g-3">
         <div class="col-xl-3 col-lg-12">
@@ -174,29 +174,45 @@
                 <div class="col-12">
                     <div class="card shadow-sm">
                         <div class="card-body">
-                            <h5 class="mb-3">Latest 5 User Row</h5>
-                            <div id="table-users"></div>
+                            <h5 class="mb-3">Latest User Registrations [ <i>10 Rows</i> ]</h5>
+                            <table id="latest_user" class="table table-striped border rounded-3">
+                                <thead>
+                                    <tr>
+                                        <th scope="col" class="text-center">Created At</th>
+                                        <th scope="col">Username</th>
+                                        <th scope="col">Age</th>
+                                        <th scope="col" class="text-center">Gender</th>
+                                        <th scope="col" class="text-center">Role</th>
+                                        <th scope="col" class="text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for i in data.latest_user_regist %}
+                                    <tr>
+                                        <td scope="row" style="min-width: 190px;">{{ i.created_at }}</td>
+                                        <td style="min-width: 700px;">{{ i.username }}</td>
+                                        <td>{{ i.age }}</td>
+                                        <td class="text-center">{{ i.gender }}</td>
+                                        <td class="text-center">{{ i.role }}</td>
+                                        <td><a href="#" class="btn btn-sm btn-primary"><i class="fa-solid fa-folder-open me-2"></i>Detail</a></td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <!--  -->
 </div>
-<div class="text-center py-4 border-top fixed-bottom bg-body-tertiary">
-  <div class="fw-medium">
-    <i class="bi bi-c-circle"></i> Copyright 2024
-    <div class="vr"></div>
-    Rhayeksa
-  </div>
-</div>
+{% include "components/v1/footer.html"%}
 {% endblock %} 
 
 {% block js %}
 <script src="{{ url_for('static', path='/use-bootstrap-select-2.2.1/dist/use-bootstrap-select.min.js') }}"></script>
 <script src="{{ url_for('static', path='/chart.js-4.6.2/dist/chart.umd.min.js') }}"></script>
-<script src="{{ url_for('static', path='/gridjs-6.2.0/dist/gridjs.umd.js') }}"></script>
+<script src="{{ url_for('static', path='/DataTables/datatables.min.js') }}"></script>
 
 <!-- Select -->
 <script>
@@ -295,7 +311,7 @@
     new Chart(document.getElementById("chartLineAge"), {
         type: 'line',
         data: {
-						labels:[],
+            labels:[],
             // labels: [
             //     "2026-januari",
             //     "2026-februari",
@@ -320,12 +336,12 @@
                 {
                     label: '< 18',
                     // data: [2, 4, 6, 2, 4, 6, 8, 10, 2, 4, 6, 8, 10, 12, 14, 2, 4, 6],
-										data: [],
+                    data: [],
                 },
                 {
                     label: '>= 18',
                     // data: [2, 4, 6, 3, 5, 7, 9, 11, 3, 5, 7, 9, 11, 13, 15, 2, 4, 6],
-										data: [],
+                    data: [],
                 },
             ]
         },
@@ -343,50 +359,12 @@
 
 <!-- table -->
 <script>
-  new gridjs.Grid({
-    columns: [
-        "Created At",
-        {
-					name: 'Username',
-					width: '130px'
-				},
-        "Role",
-        {
-					name: 'Gender',
-					width: '110px'
-				},
-        {
-					name: 'Age',
-					width: '90px',
-					// attributes: (cell, row, column) => {
-						// if(!row){return {"style": "text-align: center;"};}
-						// if(column){return {"style": "text-align: center;"};}
-						// else{return {"style": "text-align: right;"};}
-					// }
-				},
-    ],
-		data: [],
-    // data: [
-		// 	["2026-12-31 09:59:59", "rhayeksa", "Administrator", "Male", 28],
-		// 	["2026-12-31 09:59:58", "dewangga", "Administrator", "Female", 128],
-		// 	["2026-12-31 09:59:57", "setiawan", "Administrator", "Male", 30],
-		// 	["2026-12-31 09:59:56", "angga", "User", "Male", 28],
-		// 	["2026-12-31 09:59:55", "Rhay", "User", "Male", 28],
-    // ],
-    // pagination: {
-    //     limit: 2,
-    //     summary: false,
-    //     buttonsCount: 1,
-    // },
-    style: {
-        table: {'white-space': 'nowrap'},
-        footer: {
-            'display': 'flex',
-            'flex-direction': 'row-reverse',
-            'overflow-x': 'auto',
-            'white-space': 'nowrap',
-        },
-    },
-  }).render(document.getElementById("table-users"));
+    new DataTable('#latest_user', {
+        paging: false,
+        responsive: true,
+        searching: false,
+        info: false,
+        ordering: false,
+    });
 </script>
 {% endblock %}

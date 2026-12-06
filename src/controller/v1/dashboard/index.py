@@ -37,9 +37,9 @@ async def f(request: Request):
         # Saat memanggil log, wajib mengirimkan dictionary 'extra' berisi variabel di atas
         # data_kustom = {"user_id": "Budi99", "ip_address": "192.168.1.5"}
         # logger.info("berhasil", extra=data_kustom)
-        data = []
+        latest_user_regist = []
         for i in range(10):
-            data.append(
+            latest_user_regist.append(
                 {
                     "created_at": "2026-12-31 15:30:59",
                     "username": f"Username {i + 1}",
@@ -67,7 +67,10 @@ async def f(request: Request):
                         "text": "Dashboard",
                     },
                 ],
-                "top_10_new_usr": data,
+                "data": {
+                    # "latest_user_regist": latest_user_regist,
+                    "latest_user_regist": [],
+                }
             },
         )
     except Exception as e:  # noqa: BLE001
