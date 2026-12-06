@@ -2,15 +2,15 @@
 
 {% block css %}
 <link
-  rel="stylesheet"
-  href="{{ url_for('static', path='/gridjs-6.2.0/dist/theme/mermaid.min.css') }}"
+    rel="stylesheet"
+    href="{{ url_for('static', path='/DataTables/datatables.min.css') }}"
 />
 {% endblock %}
 
 {% block apps %}
 {% include "components/v1/navbar.html"%}
 <div class="container-fluid pt-4">
-    {% include "components/v1/breadcrumb.html" %}    
+    {% include "components/v1/breadcrumb.html" %}
     <div class="row g-3">
         <div class="col-xl-3 col-lg-12">
             <div class="accordion shadow-sm" id="accordionFilter">
@@ -82,9 +82,9 @@
                                     </button>
                                     <ul class="dropdown-menu">
                                         <li>
-                                            <a class="dropdown-item" href="#">
-                                                <i class="fa-solid fa-eye me-2"></i>View Latest 100 Log Rows
-                                            </a>
+                                            <button class="dropdown-item" type="submit">
+                                                <i class="fa-solid fa-eye me-2"></i>Preview Latest Log [ <i>100 Rows</i> ]
+                                            </button>
                                         </li>
                                         <li><hr class="dropdown-divider"></li>
                                         <li>
@@ -111,8 +111,33 @@
                 <div class="col-12">
                     <div class="card shadow-sm">
                         <div class="card-body">
-                            <h5 class="mb-3">Latest 100 Log Rows</h5>
-                            <div id="table-logs"></div>
+                            <h5 class="mb-3">Preview Latest Logs [ <i>100 Rows</i> ]</h5>
+                            <table id="latest_log" class="table table-striped border rounded-3">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">#</th>
+                                        <th scope="col">Timestamp</th>
+                                        <th scope="col">Username</th>
+                                        <th scope="col" class="text-center">IP Address</th>
+                                        <th scope="col">Url</th>
+                                        <th scope="col" class="text-center">Req Method</th>
+                                        <th scope="col" class="text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for i in data.preview_latest_log %}
+                                    <tr>
+                                        <th scope="row" style="min-width: 80px;">{{ loop.index }}</th>
+                                        <td style="min-width: 170px;">{{ i.timestamp }}</td>
+                                        <td style="min-width: 170px;">{{ i.username }}</td>
+                                        <td class="text-center" style="min-width: 150px;">{{ i.ip_address }}</td>
+                                        <td style="min-width: 450px;">{{ i.url }}</td>
+                                        <td class="text-center" style="min-width: 120px;">{{ i.req_method }}</td>
+                                        <td style="min-width: 1000px;">{{ i.action }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
@@ -124,62 +149,16 @@
 {% endblock %} 
 
 {% block js %}
-<script src="{{ url_for('static', path='/gridjs-6.2.0/dist/gridjs.umd.js') }}"></script>
+<script src="{{ url_for('static', path='/DataTables/datatables.min.js') }}"></script>
+
+<!-- table -->
 <script>
-  let data = "{{ top_100 }}"
-  new gridjs.Grid({
-    columns: [
-        "Timestamp",
-        {name: 'Username', width: '130px' },
-        // "Role",
-        "Url",
-        {name: 'Req Method', width: '150px' },
-        {name: 'Action', attributes: (cell, row, column) => {if(!row){return {"style": "text-align: center;"};}}},
-        "IP Address"
-    ],
-    data: "{{ top_100 }}",
-    // data: [
-    //   ["2026-12-31 09:59:58", "rhayeksa", "http://localhost:8000/users", gridjs.html("<div class='text-center'>GET</div>"), "accessed the user list | filter: {'flt1': 'x'}", "192.168.0.102"],
-    //   ["2026-12-31 09:59:58", "angga", "http://localhost:8000/users", gridjs.html("<div class='text-center'>GET</div>"), "accessed the user list | filter: {'flt1': 'x'}", "192.168.0.102"],
-    //   ["2026-12-31 09:59:57", "dewangga", "http://localhost:8000/users", gridjs.html("<div class='text-center'>GET</div>"), "accessed the user list", "192.168.0.102"],
-    //   ["2026-12-31 09:59:56", "setiawan", "http://localhost:8000/users", gridjs.html("<div class='text-center'>GET</div>"), "accessed the user list | filter: {'flt1': 'x'}", "192.168.0.102"],
-    //   ["2026-12-31 09:59:55", "rhay", "http://localhost:8000/users", gridjs.html("<div class='text-center'>GET</div>"), "accessed the user list | filter: {'flt1': 'x'}", "192.168.0.102"],
-    //   ["2026-12-31 09:59:56", "setiawan", "http://localhost:8000/users", gridjs.html("<div class='text-center'>GET</div>"), "accessed the user list | filter: {'flt1': 'x'}", "192.168.0.102"],
-    //   ["2026-12-31 09:59:55", "rhay", "http://localhost:8000/users", gridjs.html("<div class='text-center'>GET</div>"), "accessed the user list | filter: {'flt1': 'x'}", "192.168.0.102"],
-    //   ["2026-12-31 09:59:56", "setiawan", "http://localhost:8000/users", gridjs.html("<div class='text-center'>GET</div>"), "accessed the user list | filter: {'flt1': 'x'}", "192.168.0.102"],
-    //   ["2026-12-31 09:59:55", "rhay", "http://localhost:8000/users", gridjs.html("<div class='text-center'>GET</div>"), "accessed the user list | filter: {'flt1': 'x'}", "192.168.0.102"],
-    //   ["2026-12-31 09:59:56", "setiawan", "http://localhost:8000/users", gridjs.html("<div class='text-center'>GET</div>"), "accessed the user list | filter: {'flt1': 'x'}", "192.168.0.102"],
-    //   ["2026-12-31 09:59:55", "rhay", "http://localhost:8000/users", gridjs.html("<div class='text-center'>GET</div>"), "accessed the user list | filter: {'flt1': 'x'}", "192.168.0.102"],
-    //   ["2026-12-31 09:59:56", "setiawan", "http://localhost:8000/users", gridjs.html("<div class='text-center'>GET</div>"), "accessed the user list | filter: {'flt1': 'x'}", "192.168.0.102"],
-    //   ["2026-12-31 09:59:55", "rhay", "http://localhost:8000/users", gridjs.html("<div class='text-center'>GET</div>"), "accessed the user list | filter: {'flt1': 'x'}", "192.168.0.102"],
-    // ],
-    // fixedHeader: true,
-    // resizable: true,
-    pagination: {
-        limit: 2,
-        summary: false,
-        buttonsCount: 1,
-    },
-    style: {
-        table: {'white-space': 'nowrap'},
-        footer: {
-            'display': 'flex',
-            'flex-direction': 'row-reverse', // Membalik arah layout ke kanan
-            'overflow-x': 'auto',          // Mengaktifkan scroll horizontal jika layar sempit
-            'white-space': 'nowrap',       // Mencegah komponen terlipat ke bawah
-        },
-    },
-    // language: {
-    //     'search': {
-    //     'placeholder': '🔍 Search...'
-    //     },
-    //     'pagination': {
-    //     'previous': '<',
-    //     'next': '>',
-    //     'showing': '😃 Displaying',
-    //     'results': () => 'Records'
-    //     }
-    // }
-  }).render(document.getElementById("table-logs"));
+    new DataTable('#latest_log', {
+        // paging: false,
+        responsive: true,
+        searching: false,
+        info: false,
+        ordering: false,
+    });
 </script>
 {% endblock %}

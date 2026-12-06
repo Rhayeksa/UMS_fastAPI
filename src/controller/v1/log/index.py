@@ -30,14 +30,16 @@ async def f(request: Request):
     #     return RedirectResponse(url="/login")
 
     try:
-        data = []
+        preview_latest_log = []
         for i in range(50):
-            data.append(
+            preview_latest_log.append(
                 {
-                    "log_id": i,
                     "timestamp": "2026-12-31 15:30:59",
                     "username": f"Username {i + 1}",
-                    "log": "{'menu': 'users', 'req': 'get'}",
+                    "req_method": "GET",
+                    "url": "http://localhost:8000/user/uuid7-ascds-aassdf-dd",
+                    "action": "accessed the user list | filter: {'role': 'User', 'gender': ['None', 'Female'], 'min_age': 18, 'max_age': 30}",
+                    "ip_address": "192.168.0.102",
                 },
             )
         return templates.TemplateResponse(
@@ -54,9 +56,15 @@ async def f(request: Request):
                     "is_admin": True,
                 },
                 "breadcrumb": [
-                    {"icon": "<i class='fa-solid fa-user-clock me-2'></i>", "text": "Log"},
+                    {
+                        "icon": "<i class='fa-solid fa-user-clock me-2'></i>",
+                        "text": "Log",
+                    },
                 ],
-                "top_100": data,
+                "data": {
+                    # "preview_latest_log": [],
+                    "preview_latest_log": preview_latest_log,
+                },
             },
         )
     except Exception as e:  # noqa: BLE001
