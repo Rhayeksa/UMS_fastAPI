@@ -1,0 +1,45 @@
+services:
+  app:
+    image: python:3.14-slim
+    restart: ${RESTART:-always}    
+    working_dir: /app
+    volumes:
+      - ./src:/app/src
+      - ./init_db.py:/app/init_db.py
+      - ./main.py:/app/main.py
+      - ./requirements.txt:/app/requirements.txt
+    command: sh -c "pip install --progress-bar on -r requirements.txt && fastapi run"
+    ports:
+      - "8001:8000"
+    environment:
+      PYTHONUNBUFFERED: 1
+      TZ: "${TZ:-Asia/Jakarta}"
+      JWT_SECRET_KEY: "${JWT_SECRET_KEY:-rdssecret}"
+      JWT_ALGORITHM: "${JWT_ALGORITHM:-HS256}"
+      JWT_ACCESS_TOKEN_EXPIRE_HOURS: "${JWT_ACCESS_TOKEN_EXPIRE_HOURS:-1}"
+      POSTGRES_USER: "${POSTGRES_USER:-postgres}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-postgres}"
+      POSTGRES_HOST: "app_db"
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: "${POSTGRES_DB:-postgres}"
+      POSTGRES_SCHEMA: "${POSTGRES_SCHEMA:-fastapi_ums}"
+      POSTGRES_SSL_MODE: "${POSTGRES_SSL_MODE:-}"
+    depends_on:
+      app_db:
+        condition: service_healthy
+  app_db:
+    image: postgres:18-alpine
+    restart: ${RESTART:-always}
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      TZ: "${TZ:-Asia/Jakarta}"
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - ${POSTGRES_DATA:-.}/postgresql:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-postgres}"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
