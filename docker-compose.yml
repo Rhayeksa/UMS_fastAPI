@@ -10,7 +10,7 @@ services:
       - ./requirements.txt:/app/requirements.txt
     command: sh -c "pip install --progress-bar on -r requirements.txt && fastapi run"
     ports:
-      - "8001:8000"
+      - "${APP_PORT:-8000}:8000"
     environment:
       PYTHONUNBUFFERED: 1
       TZ: "${TZ:-Asia/Jakarta}"
@@ -19,27 +19,8 @@ services:
       JWT_ACCESS_TOKEN_EXPIRE_HOURS: "${JWT_ACCESS_TOKEN_EXPIRE_HOURS:-1}"
       POSTGRES_USER: "${POSTGRES_USER:-postgres}"
       POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-postgres}"
-      POSTGRES_HOST: "app_db"
-      POSTGRES_PORT: "5432"
+      POSTGRES_HOST: "${POSTGRES_HOST:-172.17.0.1}"
+      POSTGRES_PORT: "${POSTGRES_PORT:-5432}"
       POSTGRES_DB: "${POSTGRES_DB:-postgres}"
       POSTGRES_SCHEMA: "${POSTGRES_SCHEMA:-fastapi_ums}"
       POSTGRES_SSL_MODE: "${POSTGRES_SSL_MODE:-}"
-    depends_on:
-      app_db:
-        condition: service_healthy
-  app_db:
-    image: postgres:18-alpine
-    restart: ${RESTART:-always}
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER:-postgres}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
-      TZ: "${TZ:-Asia/Jakarta}"
-    ports:
-      - "${POSTGRES_PORT:-5432}:5432"
-    volumes:
-      - ${POSTGRES_DATA:-.}/postgresql:/var/lib/postgresql
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-postgres}"]
-      interval: 3s
-      timeout: 3s
-      retries: 10
