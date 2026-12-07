@@ -4,6 +4,7 @@ favicon = "/favicon.ico"
 api = "/api"
 v1_api_user = f"{api}/v1/user"
 v1_api_log = f"{api}/v1/log"
+v1_api_register = f"{api}/v1/register"
 
 # controller
 v1_dashboard = "/"

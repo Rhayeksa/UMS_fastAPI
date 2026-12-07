@@ -8,6 +8,7 @@ from src.util.v1.verify_token import f as verify_token
 
 async def f(
     x_access_token: str | None = None,
+    exc_log: bool | None = True,
     username: str | None = None,
     name: str | None = None,
     age_min: int | None = None,
@@ -111,5 +112,6 @@ async def f(
         )
     except Exception:  # noqa: BLE001
         session.rollback()
-        logger.exception("\nError 500 | Internal Server Error")
+        if exc_log:
+            logger.exception("\nError 500 | Internal Server Error")
         return response(code=500)

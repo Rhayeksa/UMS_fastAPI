@@ -52,3 +52,5 @@ todo: [now]
 - user => update user
 - user => delete user
 - log => list log
+
+note: pada logic user ada File maka gunakan `req form` bukan `body json`

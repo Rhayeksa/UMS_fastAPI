@@ -15,11 +15,11 @@ async def f(
             session.execute(
                 text(
                     f"""
-                SELECT user_id, username, password, role
-                FROM {POSTGRES_SCHEMA}.tb_users
-                WHERE deleted_at IS NULL
-                AND username = :username
-                """
+                    SELECT user_id, username, password, role
+                    FROM {POSTGRES_SCHEMA}.tb_users
+                    WHERE deleted_at IS NULL
+                    AND username = :username
+                    """
                 ),
                 {"username": username},
             )

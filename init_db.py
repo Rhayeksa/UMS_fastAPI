@@ -136,29 +136,6 @@ def f():
         session.execute(
             text(
                 f"""
-                CREATE TABLE {POSTGRES_SCHEMA}.image(
-                    image_id SERIAL PRIMARY KEY NOT NULL
-                    , image_url TEXT NOT NULL
-                    , image_group VARCHAR(15) NOT NULL
-                    , created_at TIMESTAMP NOT NULL
-                    , updated_at TIMESTAMP NOT NULL
-                    , deleted_at TIMESTAMP
-                )
-                """
-            )
-        )
-        session.execute(
-            text(
-                f"""
-                CREATE UNIQUE INDEX idx_image_active ON {POSTGRES_SCHEMA}.image (created_at, image_group)
-                WHERE deleted_at IS NULL
-                """
-            )
-        )
-
-        session.execute(
-            text(
-                f"""
                 CREATE TABLE {POSTGRES_SCHEMA}.user(
                     user_id VARCHAR(45) PRIMARY KEY NOT NULL
                     , username VARCHAR(25) NOT NULL
@@ -166,8 +143,7 @@ def f():
                     , name VARCHAR(45)
                     , age SMALLINT
                     , role_id INT NOT NULL REFERENCES {POSTGRES_SCHEMA}.role(role_id)
-                    , gender_id INT NOT NULL REFERENCES {POSTGRES_SCHEMA}.gender(gender_id)
-                    , image_id  INT REFERENCES {POSTGRES_SCHEMA}.image(image_id)
+                    , gender_id INT REFERENCES {POSTGRES_SCHEMA}.gender(gender_id)
                     , created_at TIMESTAMP NOT NULL
                     , updated_at TIMESTAMP NOT NULL
                     , deleted_at TIMESTAMP
@@ -179,6 +155,30 @@ def f():
             text(
                 f"""
                 CREATE UNIQUE INDEX idx_user_active ON {POSTGRES_SCHEMA}.user (created_at, name, age)
+                WHERE deleted_at IS NULL
+                """
+            )
+        )
+
+        session.execute(
+            text(
+                f"""
+                CREATE TABLE {POSTGRES_SCHEMA}.image(
+                    image_id SERIAL PRIMARY KEY NOT NULL
+                    , image TEXT NOT NULL
+                    , image_type VARCHAR(15) NOT NULL
+                    , user_id VARCHAR(45) NOT NULL REFERENCES {POSTGRES_SCHEMA}.user(user_id)
+                    , created_at TIMESTAMP NOT NULL
+                    , updated_at TIMESTAMP NOT NULL
+                    , deleted_at TIMESTAMP
+                )
+                """
+            )
+        )
+        session.execute(
+            text(
+                f"""
+                CREATE UNIQUE INDEX idx_image_active ON {POSTGRES_SCHEMA}.image (created_at, image_type)
                 WHERE deleted_at IS NULL
                 """
             )
