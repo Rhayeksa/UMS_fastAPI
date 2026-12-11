@@ -46,6 +46,7 @@ implementasi option log di config untuk hasilkan file output.log
 
 todo: [now]
 - register => insert new or init user
+- terapkan async await to_tread
 - user => list user
 - user => add new user
 - user => detail user
@@ -54,3 +55,19 @@ todo: [now]
 - log => list log
 
 note: pada logic user ada File maka gunakan `req form` bukan `body json`
+
+``` contoh async await to_tread
+import asyncio
+
+
+# Utility tetap ditulis sebagai def biasa agar mudah di-reuse di mana saja
+def baca_file_besar(path):
+    with open(path, "r") as f:
+        return f.read()
+
+
+# Jika dipanggil di dalam fungsi async, bungkus dengan to_thread
+async def proses_di_api():
+    isi = await asyncio.to_thread(baca_file_besar, "data.txt")
+    return isi
+```
