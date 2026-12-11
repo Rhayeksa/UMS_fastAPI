@@ -4,7 +4,6 @@ from fastapi import APIRouter, Body, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 
 from src.config import templates
-from src.logic.v1.auth.login_submit import f as login
 from src.logic.v1.user.get_all import f as user_get_all
 from src.urls import v1_login, v1_register
 from src.util.v1.exception_handlers import http_code_500

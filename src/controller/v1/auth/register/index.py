@@ -4,8 +4,10 @@ from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
 from src.config import templates
+from src.logic.v1.gender.get_all import f as gender_get_all
+from src.logic.v1.role.get_all import f as role_get_all
 from src.logic.v1.user.get_all import f as user_get_all
-from src.urls import v1_register
+from src.urls import api_register, v1_prefix_auth, v1_register
 from src.util.v1.exception_handlers import http_code_500
 from src.util.v1.rate_limiter import limiter
 from src.util.v1.timeout import timeout
@@ -31,18 +33,32 @@ async def f(request: Request):
         return RedirectResponse(url="/")
 
     try:
-        res = await user_get_all(page_size=1, page_num=1, role_id=1)
-        res = json.loads(res.body)
-        if res["status_code"] == 500:
+        req = await user_get_all(page_size=1, page_num=1, role_id=1)
+        user = json.loads(req.body)
+        if user["status_code"] == 500:
             raise Exception  # noqa: TRY002
-        is_init_admin = not bool(res.get("data"))
+        is_init_admin = not bool(user.get("data"))
+
+        req = await gender_get_all()
+        gender = json.loads(req.body)
+        if gender["status_code"] == 500:
+            raise Exception  # noqa: TRY002
+        gender = [i["name"] for i in gender["data"]]
+
+        req = await role_get_all()
+        role = json.loads(req.body)
+        if role["status_code"] == 500:
+            raise Exception  # noqa: TRY002
+        role = [i["name"] for i in role["data"]]
+
         return templates.TemplateResponse(
             request=request,
             name="page/v1/auth/register.html",
             context={
                 "is_init_admin": is_init_admin,
-                "role": [],
-                "gender": [],
+                "role": role,
+                "gender": gender,  # get all gender
+                "hx_post": v1_prefix_auth + api_register,
             },
         )
     except Exception as e:  # noqa: BLE001

@@ -56,3 +56,6 @@ engine = create_engine(
 )
 session = sessionmaker(bind=engine)
 session = session()
+
+# Image Storage
+IMAGE_TYPE = os.getenv("IMAGE_TYPE", "base64") # [base64 | imgbb | minio]

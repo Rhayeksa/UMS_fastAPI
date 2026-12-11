@@ -1,19 +1,13 @@
-# from src.controller.v1.user.add_submit import router as v1_user_add_submit
-from src.api.v1.favicon import router as v1_favicon
-from src.api.v1.welcome_api import router as v1_welcome_api
+from src.api.v1.auth.routers import router as v1_api_auth_router
+from src.api.v1.favicon import router as v1_api_favicon
+from src.api.v1.welcome_api import router as v1_api_welcome_api
 from src.controller.v1.auth.login.index import router as v1_login
 from src.controller.v1.auth.login.submit import router as v1_login_submit
 from src.controller.v1.auth.logout import router as v1_logout
 from src.controller.v1.auth.register.index import router as v1_register
-
-# from src.controller.v1.auth.register.submit import router as v1_register_submit
 from src.controller.v1.dashboard.index import router as v1_dashboard
-
-# from src.controller.v1.dashboard.search import router as v1_dashboard_search
 from src.controller.v1.log.index import router as v1_log
 from src.controller.v1.user.add import router as v1_user_add
-
-# from src.controller.v1.user.edit_submit import router as v1_user_edit_submit
 from src.controller.v1.user.delete import router as v1_user_delete
 from src.controller.v1.user.detail import router as v1_user_detail
 from src.controller.v1.user.edit import router as v1_user_edit
@@ -28,8 +22,9 @@ from src.controller.v1.user.index import router as v1_user
 
 routers = [
     # === API ===
-    v1_favicon,
-    v1_welcome_api,
+    v1_api_favicon,
+    v1_api_welcome_api,
+    v1_api_auth_router,
     # === CONTROLLER ===
     v1_dashboard,
     v1_log,
@@ -37,7 +32,6 @@ routers = [
     v1_login_submit,
     v1_logout,
     v1_register,
-    # v1_register_submit,
     v1_user,
     v1_user_add,
     # v1_user_add_submit,

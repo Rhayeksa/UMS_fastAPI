@@ -8,13 +8,18 @@
       <div class="card-body">
         <form
           id="form-register"
-          hx-post="/api/v1/user/register"
+          hx-post="{{ hx_post }}"
           hx-encoding="json"
           hx-ext="json-enc"
           hx-swap="none"
           hx-on::before-request="handleFormBefore(event)"
           hx-on::after-request="handleFormAfter(event)"
-          hx-vals="js:{gender: document.getElementById('gender').value || null}"
+          hx-vals="js:{
+            gender: document.getElementById('gender').value || null,
+            age: document.getElementById('age').value || null,
+            username: document.getElementById('username').value || null,
+            password: document.getElementById('password').value || null,
+          }"
           class="row g-3"
         >
           {% if is_init_admin %}
@@ -34,11 +39,16 @@
               name="role"
               class="form-select form-control"
               aria-label="select role user"
+              required
             >
-            <!-- if is_init_admin maka option hanya admin -->
+              {% if is_init_admin %}
+              <option value="admin" selected>Admin</option>
+              {% else %}
               <option value="" selected>-</option>
-              <option value="user">User</option>
-              <option value="admin">Admin</option>
+              {% for i in role %}
+              <option value="{{i}}" class="text-capitalize">{{i}}</option>
+              {% endfor %}
+              {% endif %}
             </select>
           </div>
           <div class="col-md-6">
@@ -50,17 +60,21 @@
               name="username"
               type="text"
               class="form-control"
+              required
+              minlength="3"
             />
           </div>
           <div class="col-md-6">
             <label for="password" class="form-label">
-              Password <span class="text-danger">*</span>
+              Password<span class="text-danger ms-1">*</span>
             </label>
             <input
               id="password"
               name="password"
               type="password"
               class="form-control"
+              required
+              minlength="8"
             />
           </div>
           <div class="col-12">
@@ -68,7 +82,7 @@
           </div>
           <div class="col-12">
             <label for="name" class="form-label">
-              name <span class="text-danger">*</span>
+              name<span class="text-danger ms-1">*</span>
             </label>
             <input
               id="name"
@@ -98,8 +112,9 @@
               aria-label="select gender user"
             >
               <option value="" selected>-</option>
-              <option value="M">Male</option>
-              <option value="F">Female</option>
+              {% for i in gender %}
+              <option value="{{i}}">{{i}}</option>
+              {% endfor %}
             </select>
           </div>
           <div class="col-12 text-end">
@@ -133,6 +148,9 @@
 {% endblock %}
 
 {% block js %}
+<script src="{{ url_for('static', path='/htmx_2.0.11.min.js') }}"></script>
+<script src="{{ url_for('static', path='/htmx_ext_json-enc_2.0.1.js') }}"></script>
+
 <script>
   const alert = document.getElementById("alert");
   const alert_msg = document.getElementById("alert-msg");
@@ -148,7 +166,6 @@
   handleFormAfter = async (e) => {
     const res = e.detail.xhr;
     const responseText = JSON.parse(res.responseText);
-    console.log(res);
 
     if (res.status === 201) {
       alert_icon.remove();
@@ -156,10 +173,13 @@
         "Registration successful. Please sign in to continue.";
       alert.classList.replace("border-danger", "border-success");
     } else if (res.status === 422) {
+      console.log(res);
       alert_msg.innerText = res["statusText"];
     } else if (res.status === 400) {
+      console.log(res);
       alert_msg.innerText = responseText["message"];
     } else {
+      console.log(res);
       alert_msg.innerText = res["statusText"];
       alert_icon.innerHTML = "<i class='fa-solid fa-server'></i>";
     }

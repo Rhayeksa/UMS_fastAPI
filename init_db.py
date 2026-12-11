@@ -140,7 +140,7 @@ def f():
                     user_id VARCHAR(45) PRIMARY KEY NOT NULL
                     , username VARCHAR(25) NOT NULL
                     , password TEXT NOT NULL
-                    , name VARCHAR(45)
+                    , name VARCHAR(45) NOT NULL
                     , age SMALLINT
                     , role_id INT NOT NULL REFERENCES {POSTGRES_SCHEMA}.role(role_id)
                     , gender_id INT REFERENCES {POSTGRES_SCHEMA}.gender(gender_id)
@@ -159,7 +159,8 @@ def f():
                 """
             )
         )
-
+        
+        # image_type: [base64 | imgbb | minio]
         session.execute(
             text(
                 f"""

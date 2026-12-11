@@ -1,6 +1,6 @@
 from sqlalchemy import text
 
-from src.config import POSTGRES_SCHEMA, logger, session
+from src.config import IMAGE_TYPE, POSTGRES_SCHEMA, logger, session
 from src.util.v1.pagination import f as pagination
 from src.util.v1.response import f as response
 from src.util.v1.verify_token import f as verify_token
@@ -8,7 +8,6 @@ from src.util.v1.verify_token import f as verify_token
 
 async def f(
     x_access_token: str | None = None,
-    exc_log: bool | None = True,
     username: str | None = None,
     name: str | None = None,
     age_min: int | None = None,
@@ -21,22 +20,22 @@ async def f(
     page_size = 5 if page_size is None else page_size
     page_num = 1 if page_num is None else page_num
     if page_num < 1 or page_size < 1:
-        return await response(
+        return response(
             code=400,
             message="page_num and page_size must be greater than 0",
         )
     if age_min and age_min < 1:
-        return await response(
+        return response(
             code=400,
             message="age_min must be greater than 0",
         )
     if age_max and age_max < 1:
-        return await response(
+        return response(
             code=400,
             message="age_max must be greater than 0",
         )
     if age_min and age_max and age_min > age_max:
-        return await response(
+        return response(
             code=400,
             message="age_min must not be greater than age_max",
         )
@@ -81,12 +80,14 @@ async def f(
                         , u.age
                         , r.name AS role_name
                         , g.name AS gender_name
-                        , i.image_url
+                        , i.image
                     FROM user_pagination up
                     INNER JOIN {POSTGRES_SCHEMA}.user u ON u.user_id = up.user_id
                     LEFT JOIN {POSTGRES_SCHEMA}.role r ON r.role_id = u.role_id
                     LEFT JOIN {POSTGRES_SCHEMA}.gender g ON g.gender_id = u.gender_id
-                    LEFT JOIN {POSTGRES_SCHEMA}.image i ON i.image_id = u.image_id
+                    LEFT JOIN {POSTGRES_SCHEMA}.image i ON i.user_id = u.user_id
+                    WHERE i.deleted_at IS NULL
+                        AND i.image_type = :image_type
                     ORDER BY u.created_at DESC, u.user_id DESC
                     """
                 ),
@@ -99,6 +100,7 @@ async def f(
                     "age_max": age_max if age_max else None,
                     "limit": page_size,
                     "offset": (page_num - 1) * page_size,
+                    "image_type": IMAGE_TYPE,
                 },
             )
             .mappings()
@@ -112,6 +114,7 @@ async def f(
         )
     except Exception:  # noqa: BLE001
         session.rollback()
-        if exc_log:
-            logger.exception("\nError 500 | Internal Server Error")
+        logger.exception("\nError 500 | Internal Server Error")
         return response(code=500)
+    finally:
+        session.close()
