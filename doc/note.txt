@@ -45,14 +45,13 @@ implementasi option log di config untuk hasilkan file output.log
 ---
 
 todo: [now]
-- register => insert new or init user
+- api user => list user
+- api user => add new user
+- api user => detail user
+- api user => update user
+- api user => delete user
+- api log => list log
 - terapkan async await to_tread
-- user => list user
-- user => add new user
-- user => detail user
-- user => update user
-- user => delete user
-- log => list log
 
 note: pada logic user ada File maka gunakan `req form` bukan `body json`
 
