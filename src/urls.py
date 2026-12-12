@@ -1,4 +1,5 @@
 root = "/"
+public = "/public"
 favicon = "/favicon.ico"
 
 # # API
