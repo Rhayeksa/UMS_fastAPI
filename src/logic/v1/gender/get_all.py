@@ -37,7 +37,8 @@ async def f(
                 text(
                     f"""
                     SELECT
-                        name
+                        gender_id
+                        , name
                         , created_at
                         , updated_at
                     FROM {POSTGRES_SCHEMA}.gender

@@ -86,7 +86,7 @@ async def f(
                     LEFT JOIN {POSTGRES_SCHEMA}.role r ON r.role_id = u.role_id
                     LEFT JOIN {POSTGRES_SCHEMA}.gender g ON g.gender_id = u.gender_id
                     LEFT JOIN {POSTGRES_SCHEMA}.image i ON i.user_id = u.user_id
-                    WHERE i.deleted_at IS NULL
+                        AND i.deleted_at IS NULL
                         AND i.image_type = :image_type
                     ORDER BY u.created_at DESC, u.user_id DESC
                     """

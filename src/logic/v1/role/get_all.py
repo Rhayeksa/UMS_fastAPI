@@ -37,7 +37,8 @@ async def f(
                 text(
                     f"""
                     SELECT
-                        name
+                        role_id
+                        , name
                         , created_at
                         , updated_at
                     FROM {POSTGRES_SCHEMA}.role

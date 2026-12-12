@@ -1,25 +1,35 @@
-from typing import Literal, Optional
+from typing import Literal
 
-from fastapi import APIRouter, Body
+from fastapi import APIRouter, Body, Header
+from fastapi_timeout import timeout
 
-from src.urls import v1_user
-from src.util.v1.rate_limiter import limiter
+from src.logic.v1.user.add import f as user_add
+from src.urls import root
 
 router = APIRouter()
 
 
 @router.post(
-    path=v1_user,
+    path=root,
     name="add",
     description="Add new user",
 )
-@limiter.limit("3/minute")  # limit di level API | second, minute, hour, day
+@timeout(1.5)
 async def f(
+    role: Literal["admin", "user"] = Body(default="user"),
+    username: str = Body(min_length=3),
+    password: str = Body(min_length=8),
     name: str = Body(...),
-    username: str = Body(...),
-    password: str = Body(...),
-    age: Optional[int] = Body(default=None, ge=1, le=250),
-    gender: Optional[Literal["M", "F"]] = Body(default=None),
-    role: Literal["administrator", "player"] = Body(default="player"),
+    gender: Literal["Pria", "Wanita"] | None = Body(default=None),
+    age: int | None = Body(default=None, ge=1, le=250),
+    x_access_token: str = Header(convert_underscores=True),
 ):
-    pass
+    return await user_add(
+        role_name=role,
+        username=username,
+        password=password,
+        name=name,
+        gender_name=gender,
+        age=age,
+        x_access_token=x_access_token,
+    )
