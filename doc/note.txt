@@ -45,10 +45,6 @@ implementasi option log di config untuk hasilkan file output.log
 ---
 
 todo: [now]
-- api role => get all (in progress)
-- api gender => get all (in progress)
-- api user => fix add user (in progress)
-
 - api user => detail user (init swagger)
 - api user => update user (init swagger)
 - api user => delete user (init swagger)
