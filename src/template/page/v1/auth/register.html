@@ -42,11 +42,11 @@
               required
             >
               {% if is_init_admin %}
-              <option value="admin" selected>Admin</option>
+              <option value="admin" selected>admin</option>
               {% else %}
               <option value="" selected>-</option>
               {% for i in role %}
-              <option value="{{i}}" class="text-capitalize">{{i}}</option>
+              <option value="{{i}}">{{i}}</option>
               {% endfor %}
               {% endif %}
             </select>
