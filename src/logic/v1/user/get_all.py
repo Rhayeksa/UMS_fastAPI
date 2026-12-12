@@ -1,21 +1,25 @@
+import json
+
 from sqlalchemy import text
 
 from src.config import IMAGE_TYPE, POSTGRES_SCHEMA, logger, session
+from src.logic.v1.gender.get_detail import f as gender_get_detail
+from src.logic.v1.role.get_detail import f as role_get_detail
 from src.util.v1.pagination import f as pagination
 from src.util.v1.response import f as response
 from src.util.v1.verify_token import f as verify_token
 
 
 async def f(
-    x_access_token: str | None = None,
+    page_num: int | None = None,
+    page_size: int | None = None,
     username: str | None = None,
     name: str | None = None,
     age_min: int | None = None,
     age_max: int | None = None,
     role_id: int | None = None,
     gender_id: int | None = None,
-    page_num: int | None = None,
-    page_size: int | None = None,
+    x_access_token: str | None = None,
 ):
     page_size = 5 if page_size is None else page_size
     page_num = 1 if page_num is None else page_num
@@ -39,6 +43,20 @@ async def f(
             code=400,
             message="age_min must not be greater than age_max",
         )
+    if role_id:
+        req = await role_get_detail(role_id=role_id)
+        role = json.loads(req.body)
+        if role["status_code"] == 500:
+            return req
+        elif role["status_code"] == 404:
+            return response(code=400, message="`role id` not found")
+    if gender_id:
+        req = await gender_get_detail(gender_id=gender_id)
+        gender = json.loads(req.body)
+        if gender["status_code"] == 500:
+            return req
+        elif gender["status_code"] == 404:
+            return response(code=400, message="`gender id` not found")
     if x_access_token != None:
         payload = verify_token(token=x_access_token)
         if payload == "INVALID_TOKEN":
@@ -64,7 +82,7 @@ async def f(
                         FROM {POSTGRES_SCHEMA}.user u
                         WHERE u.deleted_at IS NULL
                             AND (:username IS NULL OR u.username = :username)
-                            AND (:name IS NULL OR u.name = :name)
+                            AND (:name IS NULL OR u.name ILIKE '%' || :name || '%')
                             AND (:age_min IS NULL OR u.age >= :age_min)
                             AND (:age_max IS NULL OR u.age <= :age_max)
                             AND (:role_id IS NULL OR u.role_id = :role_id)

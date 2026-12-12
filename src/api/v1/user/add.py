@@ -16,20 +16,20 @@ router = APIRouter()
 )
 @timeout(1.5)
 async def f(
-    role: Literal["admin", "user"] = Body(default="user"),
+    role_id: int = Body(...),
     username: str = Body(min_length=3),
     password: str = Body(min_length=8),
     name: str = Body(...),
-    gender: Literal["Pria", "Wanita"] | None = Body(default=None),
+    gender_id: int = Body(...),
     age: int | None = Body(default=None, ge=1, le=250),
     x_access_token: str = Header(convert_underscores=True),
 ):
     return await user_add(
-        role_name=role,
+        role_id=role_id,
         username=username,
         password=password,
         name=name,
-        gender_name=gender,
+        gender_id=gender_id,
         age=age,
         x_access_token=x_access_token,
     )

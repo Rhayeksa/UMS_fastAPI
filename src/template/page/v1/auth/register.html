@@ -15,7 +15,7 @@
           hx-on::before-request="handleFormBefore(event)"
           hx-on::after-request="handleFormAfter(event)"
           hx-vals="js:{
-            gender: document.getElementById('gender').value || null,
+            gender_id: document.getElementById('gender_id').value || null,
             age: document.getElementById('age').value || null,
             username: document.getElementById('username').value || null,
             password: document.getElementById('password').value || null,
@@ -36,17 +36,17 @@
             </label>
             <select
               id="role"
-              name="role"
+              name="role_id"
               class="form-select form-control"
               aria-label="select role user"
               required
             >
               {% if is_init_admin %}
-              <option value="admin" selected>admin</option>
+              <option value=1 selected>admin</option>
               {% else %}
               <option value="" selected>-</option>
               {% for i in role %}
-              <option value="{{i}}">{{i}}</option>
+              <option value={{i.role_id}}>{{i.name}}</option>
               {% endfor %}
               {% endif %}
             </select>
@@ -104,16 +104,16 @@
             />
           </div>
           <div class="col">
-            <label for="gender" class="form-label">Gender</label>
+            <label for="gender_id" class="form-label">Gender</label>
             <select
-              id="gender"
-              name="gender"
+              id="gender_id"
+              name="gender_id"
               class="form-select form-control"
               aria-label="select gender user"
             >
               <option value="" selected>-</option>
               {% for i in gender %}
-              <option value="{{i}}">{{i}}</option>
+              <option value={{i.gender_id}}>{{i.name}}</option>
               {% endfor %}
             </select>
           </div>
@@ -137,10 +137,10 @@
         </form>
       </div>
     </div>
-    <div id="alert" class="mt-4 p-2 card border-danger text-center" hidden>
+    <div id="alert" class="mt-4 p-2 card border-danger text-center d-none">
       <span>
-        <span id="alert-msg" class="me-2"></span>
-        <span id="alert-icon"><i class="fa-regular fa-face-frown"></i></span>
+        <span id="alert-msg"></span>
+        <span id="alert-icon" class="ms-2"><i class="fa-regular fa-face-frown"></i></span>
       </span>
     </div>
   </div>
@@ -168,23 +168,30 @@
     const responseText = JSON.parse(res.responseText);
 
     if (res.status === 201) {
-      alert_icon.remove();
-      alert_msg.innerText =
-        "Registration successful. Please sign in to continue.";
+      alert_icon.classList.add("d-none");
+      alert_msg.innerText = "Registration successful. Please sign in to continue.";
       alert.classList.replace("border-danger", "border-success");
     } else if (res.status === 422) {
       console.log(res);
       alert_msg.innerText = res["statusText"];
+      alert_icon.classList.remove("d-none");
+      alert_icon.innerHTML = "<i class='fa-regular fa-face-frown'></i>";
+      alert.classList.replace("border-success", "border-danger");
     } else if (res.status === 400) {
       console.log(res);
       alert_msg.innerText = responseText["message"];
+      alert_icon.classList.remove("d-none");
+      alert_icon.innerHTML = "<i class='fa-regular fa-face-frown'></i>";
+      alert.classList.replace("border-success", "border-danger");
     } else {
       console.log(res);
       alert_msg.innerText = res["statusText"];
+      alert_icon.classList.remove("d-none");
       alert_icon.innerHTML = "<i class='fa-solid fa-server'></i>";
+      alert.classList.replace("border-success", "border-danger");
     }
 
-    alert.hidden = false;
+    alert.classList.remove("d-none");
     btn_submit.disabled = false;
     spinner.classList.add("d-none");
   };

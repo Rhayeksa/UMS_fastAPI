@@ -7,10 +7,10 @@ from src.util.v1.verify_token import f as verify_token
 
 
 async def f(
-    x_access_token: str | None = None,
-    name: str | None = None,
     page_num: int | None = None,
     page_size: int | None = None,
+    name: str | None = None,
+    x_access_token: str | None = None,
 ):
     page_size = 5 if page_size is None else page_size
     page_num = 1 if page_num is None else page_num
@@ -43,7 +43,7 @@ async def f(
                         , updated_at
                     FROM {POSTGRES_SCHEMA}.role
                     WHERE deleted_at IS NULL
-                    AND (:name IS NULL OR name = :name)
+                    AND (:name IS NULL OR name ILIKE '%' || :name || '%')
                     LIMIT :limit
                     OFFSET :offset
                     """

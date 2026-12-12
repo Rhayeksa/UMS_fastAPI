@@ -43,13 +43,13 @@ async def f(request: Request):
         gender = json.loads(req.body)
         if gender["status_code"] == 500:
             raise Exception  # noqa: TRY002
-        gender = [i["name"] for i in gender["data"]]
+        gender = [{"gender_id": i["gender_id"], "name": i["name"]} for i in gender["data"]]
 
         req = await role_get_all()
         role = json.loads(req.body)
         if role["status_code"] == 500:
             raise Exception  # noqa: TRY002
-        role = [i["name"] for i in role["data"]]
+        role = [{"role_id": i["role_id"], "name": i["name"]} for i in role["data"]]
 
         return templates.TemplateResponse(
             request=request,

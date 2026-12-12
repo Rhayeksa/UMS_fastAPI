@@ -1,5 +1,3 @@
-from typing import Literal
-
 from fastapi import APIRouter, Body
 from fastapi_timeout import timeout
 
@@ -16,8 +14,8 @@ router = APIRouter()
 )
 @timeout(1.5)
 async def f(
-    username: str = Body(...),
-    password: str = Body(...),
+    username: str = Body(min_length=3),
+    password: str = Body(min_length=8),
 ):
     return await auth_login(
         username=username,

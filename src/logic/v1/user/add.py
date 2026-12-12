@@ -4,8 +4,8 @@ import uuid
 from sqlalchemy import text
 
 from src.config import POSTGRES_SCHEMA, logger, session
-from src.logic.v1.gender.get_all import f as gender_get_all
-from src.logic.v1.role.get_all import f as role_get_all
+from src.logic.v1.gender.get_detail import f as gender_get_detail
+from src.logic.v1.role.get_detail import f as role_get_detail
 from src.logic.v1.user.get_all import f as user_get_all
 from src.util.v1.password import hash_password
 from src.util.v1.response import f as response
@@ -14,11 +14,11 @@ from src.util.v1.verify_token import f as verify_token
 
 
 async def f(
-    role_name: str,
+    role_id: str,
     username: str,
     password: str,
     name: str,
-    gender_name: str | None = None,
+    gender_id: str | None = None,
     age: int | None = None,
     x_access_token: str | None = None,
 ):
@@ -45,25 +45,20 @@ async def f(
     elif user["status_code"] == 200 and user.get("data"):
         return response(code=400, message="`username` already exists")
 
-    req = await gender_get_all(
-        name=gender_name,
-        page_size=1,
-    )
-    gender = json.loads(req.body)
-    if gender["status_code"] == 500:
-        return req
-    elif gender["status_code"] == 200 and not gender.get("data"):
-        return response(code=400, message="`gender` not found")
+    if gender_id:
+        req = await gender_get_detail(gender_id=gender_id)
+        gender = json.loads(req.body)
+        if gender["status_code"] == 500:
+            return req
+        elif gender["status_code"] == 404:
+            return response(code=400, message="`gender id` not found")
 
-    req = await role_get_all(
-        name=role_name,
-        page_size=1,
-    )
+    req = await role_get_detail(role_id=role_id)
     role = json.loads(req.body)
     if role["status_code"] == 500:
         return req
-    elif role["status_code"] == 200 and not role.get("data"):
-        return response(code=400, message="`role` not found")
+    elif role["status_code"] == 404:
+        return response(code=400, message="`role id` not found")
 
     user_id = uuid.uuid4()
     now = timezone_now()
@@ -101,8 +96,8 @@ async def f(
                 "password": hash_password(password),
                 "name": name,
                 "age": age,
-                "role_id": role.get("data")[0]["role_id"],
-                "gender_id": gender.get("data")[0]["gender_id"],
+                "role_id": role_id,
+                "gender_id": gender_id,
                 "created_at": now,
                 "updated_at": now,
             },
