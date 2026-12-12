@@ -1,5 +1,6 @@
 from src.api.v1.auth.routers import router as v1_api_auth_router
 from src.api.v1.favicon import router as v1_api_favicon
+from src.api.v1.log.routers import router as v1_api_log_router
 from src.api.v1.user.routers import router as v1_api_user_router
 from src.api.v1.welcome_api import router as v1_api_welcome_api
 from src.controller.v1.auth.login.index import router as v1_login
@@ -27,6 +28,7 @@ routers = [
     v1_api_welcome_api,
     v1_api_auth_router,
     v1_api_user_router,
+    v1_api_log_router,
     # === CONTROLLER ===
     v1_dashboard,
     v1_log,
