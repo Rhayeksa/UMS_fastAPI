@@ -154,12 +154,38 @@ def f():
         session.execute(
             text(
                 f"""
-                CREATE UNIQUE INDEX idx_user_active ON {POSTGRES_SCHEMA}.user (created_at, name, age)
+                CREATE INDEX idx_user_active ON {POSTGRES_SCHEMA}.user (created_at DESC, user_id DESC)
                 WHERE deleted_at IS NULL
                 """
             )
         )
-        
+        session.execute(
+            text(
+                f"""
+                CREATE UNIQUE INDEX uq_user_username_active ON {POSTGRES_SCHEMA}.user (username)
+                WHERE deleted_at IS NULL
+                """
+            )
+        )
+        session.execute(
+            text(
+                f"""
+                CREATE INDEX idx_user_active_age ON {POSTGRES_SCHEMA}.user (age)
+                WHERE deleted_at IS NULL
+                """
+            )
+        )
+        # Index untuk pencarian name (pilih salah satu sesuai kebutuhan)
+        # Pencarian substring / case-insensitive (ILIKE '%...%') -> butuh ekstensi pg_trgm
+        # session.execute(
+        #     text(
+        #         f"""
+        #         CREATE INDEX idx_user_active_name_trgm ON {POSTGRES_SCHEMA}.user USING gin (LOWER(name) gin_trgm_ops)
+        #         WHERE deleted_at IS NULL
+        #         """
+        #     )
+        # )
+
         # image_type: [base64 | imgbb | minio]
         session.execute(
             text(
