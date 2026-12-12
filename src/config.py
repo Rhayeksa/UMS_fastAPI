@@ -30,7 +30,10 @@ NAV_TITLE = "UMS FastAPI"
 NAV_ICON = "<i class='fa-solid fa-users-gear'></i>"
 
 # JWT
-JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")
+JWT_SECRET_KEY = os.getenv(
+    "JWT_SECRET_KEY",
+    "ac6e7d3981195083c2654772653a8f7e72e987b12f13493b845b0cdd3839f2ef",
+)  # python -c "import secrets; print(secrets.token_hex(32))"
 JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
 JWT_ACCESS_TOKEN_EXPIRE_HOURS = os.getenv("JWT_ACCESS_TOKEN_EXPIRE_HOURS", "1")
 
@@ -58,4 +61,4 @@ session = sessionmaker(bind=engine)
 session = session()
 
 # Image Storage
-IMAGE_TYPE = os.getenv("IMAGE_TYPE", "base64") # [base64 | imgbb | minio]
+IMAGE_TYPE = os.getenv("IMAGE_TYPE", "base64")  # [base64 | imgbb | minio]
