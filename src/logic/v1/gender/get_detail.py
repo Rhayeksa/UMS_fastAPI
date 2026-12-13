@@ -47,3 +47,5 @@ async def f(
         session.rollback()
         logger.exception("\nError 500 | Internal Server Error")
         return response(code=500)
+    finally:
+        session.close()
