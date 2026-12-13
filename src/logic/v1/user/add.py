@@ -60,10 +60,9 @@ async def f(
     elif role["status_code"] == 404:
         return response(code=400, message="`role id` not found")
 
-    user_id = uuid.uuid4()
+    user_id = uuid.uuid7()
     now = timezone_now()
     try:
-        # TODO: insert data
         session.execute(
             text(
                 f"""
@@ -102,7 +101,7 @@ async def f(
                 "updated_at": now,
             },
         )
-        # session.commit()
+        session.commit()
         return response(code=201)
     except Exception:  # noqa: BLE001
         session.rollback()
