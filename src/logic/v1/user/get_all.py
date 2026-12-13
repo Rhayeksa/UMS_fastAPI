@@ -93,6 +93,8 @@ async def f(
                     )
                     SELECT
                         u.user_id
+                        , u.created_at
+                        , u.updated_at
                         , u.username
                         , u.name
                         , u.age
