@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Header, Path
 from fastapi_timeout import timeout
 
-from src.logic.v1.user.add import f as user_add
+from src.logic.v1.user.delete_by_id import f as user_delete_by_id
 from src.urls import root
 
 router = APIRouter()
@@ -17,4 +17,7 @@ async def f(
     user_id: str = Path(...),
     x_access_token: str = Header(convert_underscores=True),
 ):
-    return {}
+    return await user_delete_by_id(
+        user_id=user_id,
+        x_access_token=x_access_token,
+    )
