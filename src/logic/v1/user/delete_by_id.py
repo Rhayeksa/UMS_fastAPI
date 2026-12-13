@@ -35,7 +35,6 @@ async def f(
 
     now = timezone_now()
     try:
-        # TODO delete user by id
         session.execute(
             text(
                 f"""
