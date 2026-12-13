@@ -45,8 +45,7 @@ implementasi option log di config untuk hasilkan file output.log
 ---
 
 todo: [now]
-- api user => delete user (in progress)
-- api user => update user (init swagger)
+- api user => update user (in progress)
 - logic log => buat add log yang digunakan method reuseable create log activity (init swagger)
 - api log => list log (init swagger)
 - logic access module
