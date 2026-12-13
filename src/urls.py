@@ -8,6 +8,7 @@ api = "/api"
 v1_prefix_auth = "/api/v1/auth"  # v2_prefix_auth = "/api/v2/auth" contoh api v2
 api_register = "/register"
 api_login = "/login"
+api_access = "/access"
 # ## API Role
 v1_prefix_role = "/api/v1/role"
 # ## API Gender
