@@ -1,9 +1,7 @@
-from typing import Literal
-
 from fastapi import APIRouter, Body, Header, Path
 from fastapi_timeout import timeout
 
-# from src.logic.v1.user.add import f as user_add
+from src.logic.v1.user.edit_by_id import f as user_edit_by_id
 from src.urls import root
 
 router = APIRouter()
@@ -17,12 +15,21 @@ router = APIRouter()
 @timeout(1.5)
 async def f(
     user_id: str = Path(...),
-    role: Literal["admin", "user"] = Body(default=None),
     username: str = Body(default=None, min_length=3),
     password: str = Body(default=None, min_length=8),
-    name: str = Body(...),
-    gender: Literal["Pria", "Wanita"] | None = Body(default=None),
-    age: int | None = Body(default=None, ge=1, le=250),
+    name: str = Body(default=None),
+    role_id: int = Body(default=None),
+    gender_id: int = Body(default=None),
+    age: int = Body(default=None, ge=1, le=250),
     x_access_token: str = Header(convert_underscores=True),
 ):
-    return {}
+    return await user_edit_by_id(
+        user_id=user_id,
+        username=username,
+        password=password,
+        name=name,
+        role_id=role_id,
+        gender_id=gender_id,
+        age=age,
+        x_access_token=x_access_token,
+    )
