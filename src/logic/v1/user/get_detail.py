@@ -15,9 +15,12 @@ def f_util(user_id: str):
                     , u.created_at
                     , u.updated_at
                     , u.username
+                    , u.password
                     , u.name
                     , u.age
+                    , r.role_id
                     , r.name AS role
+                    , g.gender_id
                     , g.name AS gender
                     , i.image
                 FROM {POSTGRES_SCHEMA}.user u
