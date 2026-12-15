@@ -231,7 +231,7 @@ def f():
         session.execute(
             text(
                 f"""
-                CREATE UNIQUE INDEX idx_log_active ON {POSTGRES_SCHEMA}.log (created_at, log_timestamp, user_id)
+                CREATE UNIQUE INDEX idx_log_active ON {POSTGRES_SCHEMA}.log (created_at, user_id)
                 WHERE deleted_at IS NULL
                 """
             )
