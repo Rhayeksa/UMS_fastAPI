@@ -37,7 +37,7 @@ def f():
             text(
                 f"""
                 CREATE TABLE {POSTGRES_SCHEMA}.role(
-                    role_id SERIAL PRIMARY KEY NOT NULL
+                    role_id SERIAL PRIMARY KEY
                     , name VARCHAR(25) NOT NULL
                     , created_at TIMESTAMP NOT NULL
                     , updated_at TIMESTAMP NOT NULL
@@ -87,7 +87,7 @@ def f():
             text(
                 f"""
                 CREATE TABLE {POSTGRES_SCHEMA}.gender(
-                    gender_id SERIAL PRIMARY KEY NOT NULL
+                    gender_id SERIAL PRIMARY KEY
                     , name VARCHAR(25) NOT NULL
                     , created_at TIMESTAMP NOT NULL
                     , updated_at TIMESTAMP NOT NULL
@@ -137,7 +137,7 @@ def f():
             text(
                 f"""
                 CREATE TABLE {POSTGRES_SCHEMA}.user(
-                    user_id VARCHAR(45) PRIMARY KEY NOT NULL
+                    user_id VARCHAR(45) PRIMARY KEY
                     , username VARCHAR(25) NOT NULL
                     , password TEXT NOT NULL
                     , name VARCHAR(45) NOT NULL
@@ -191,7 +191,7 @@ def f():
             text(
                 f"""
                 CREATE TABLE {POSTGRES_SCHEMA}.image(
-                    image_id SERIAL PRIMARY KEY NOT NULL
+                    image_id SERIAL PRIMARY KEY
                     , image TEXT NOT NULL
                     , image_type VARCHAR(15) NOT NULL
                     , user_id VARCHAR(45) NOT NULL REFERENCES {POSTGRES_SCHEMA}.user(user_id)
@@ -215,12 +215,11 @@ def f():
             text(
                 f"""
                 CREATE TABLE {POSTGRES_SCHEMA}.log(
-                    log_id SERIAL PRIMARY KEY NOT NULL
-                    , log_timestamp TIMESTAMP NOT NULL
+                    log_id SERIAL PRIMARY KEY
                     , url TEXT NOT NULL
                     , req_method VARCHAR(15) NOT NULL
                     , action TEXT NOT NULL
-                    , ip_address VARCHAR(15) NOT NULL
+                    , ip_address INET NOT NULL
                     , user_id VARCHAR(45) NOT NULL REFERENCES {POSTGRES_SCHEMA}.user(user_id)
                     , created_at TIMESTAMP NOT NULL
                     , updated_at TIMESTAMP NOT NULL
