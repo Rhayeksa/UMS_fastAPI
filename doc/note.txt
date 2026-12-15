@@ -45,7 +45,7 @@ implementasi option log di config untuk hasilkan file output.log
 ---
 
 todo: [now]
-- api log => list log (in progress)
+- api log => export csv by filter
 - logic log => buat add log yang digunakan method reuseable create log activity (init swagger)
 - logic access module => is_create, is_read, is_delete, is_update. Tapi jika role nya admin bisa akses semua wa
 - terapkan async await to_tread
