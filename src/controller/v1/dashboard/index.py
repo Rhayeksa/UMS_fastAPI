@@ -5,15 +5,11 @@ from fastapi.responses import HTMLResponse, RedirectResponse, Response
 
 from src.config import NAV_ICON, NAV_TITLE, logger, templates
 from src.urls import v1_dashboard
-
-# from src.v1.util.verify_token import f as verify_token
-# from src.v1.util.response import f as response
 from src.util.v1.exception_handlers import http_code_500
 from src.util.v1.navbar_menu import f as nav_menu
 from src.util.v1.rate_limiter import limiter
-
-# from fastapi_timeout import timeout
-from src.util.v1.timeout import timeout  # <-- Ganti import ke file buatan sendiri
+from src.util.v1.timeout import timeout
+from src.util.v1.verify_token import f as verify_token
 
 router = APIRouter()
 
@@ -26,11 +22,11 @@ router = APIRouter()
 @limiter.limit("30/minute")  # limit di level API | second, minute, hour, day
 @timeout(5.0)
 async def f(request: Request):
-    # token = request.cookies.get("x-access-token")
-    # payload = verify_token(token=token)
+    token = request.cookies.get("x-access-token")
+    payload = verify_token(token=token)
 
-    # if not token or isinstance(payload, str):
-    #     return RedirectResponse(url="/login")
+    if not token or isinstance(payload, str):
+        return RedirectResponse(url="/login")
 
     try:
         # await asyncio.sleep(6)  # Simulasi proses berat selama 7 detik
@@ -75,7 +71,7 @@ async def f(request: Request):
                     "age_per_month": [],
                     "latest_user_regist": [],
                     # "latest_user_regist": latest_user_regist,
-                }
+                },
             },
         )
     except Exception as e:  # noqa: BLE001
