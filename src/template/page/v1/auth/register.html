@@ -68,14 +68,18 @@
             <label for="password" class="form-label">
               Password<span class="text-danger ms-1">*</span>
             </label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              class="form-control"
-              required
-              minlength="8"
-            />
+            <div class="input-group">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                class="form-control"
+                required
+                minlength="8"
+                data-toggle="password"
+              />
+              <span id="showPass" class="input-group-text" onclick="togglePassword()"><i class="fa-regular fa-eye"></i></span>
+            </div>
           </div>
           <div class="col-12">
             <span class="h3 text-decoration-underline font-monospace">Profile</span>
@@ -140,7 +144,7 @@
     <div id="alert" class="mt-4 p-2 card border-danger text-center d-none">
       <span>
         <span id="alert-msg"></span>
-        <span id="alert-icon" class="ms-2"><i class="fa-regular fa-face-frown"></i></span>
+        <span id="alert-icon" class="ms-2"></span>
       </span>
     </div>
   </div>
@@ -150,6 +154,16 @@
 {% block js %}
 <script src="{{ url_for('static', path='/htmx_2.0.11.min.js') }}"></script>
 <script src="{{ url_for('static', path='/htmx_ext_json-enc_2.0.1.js') }}"></script>
+
+<script>
+  function togglePassword() {
+    const input = document.getElementById("password");
+    const showPass = document.getElementById("showPass");
+
+    input.type = input.type === "password" ? "text" : "password";
+    showPass.innerHTML = input.type === "password" ? "<i class='fa-regular fa-eye'></i>" : "<i class='fa-regular fa-eye-slash'></i>";
+  }
+</script>
 
 <script>
   const alert = document.getElementById("alert");
@@ -192,7 +206,7 @@
     }
 
     alert.classList.remove("d-none");
-    btn_submit.disabled = false;
+    btn_submit.disabled = res.status === 201 ? true : false;
     spinner.classList.add("d-none");
   };
 </script>
