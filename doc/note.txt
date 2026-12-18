@@ -45,7 +45,6 @@ implementasi option log di config untuk hasilkan file output.log
 ---
 
 todo: [now]
-- controller login => terapkan akses pada UI (in progress)
 - terapkan edit user pada detail page user dengan button edit toogle funtion untuk manipulasi form <fieldset disabled> yang toogle disabled nya. Hilangkan page edit user
 - api log => export csv by filter
 - logic log => buat add log yang digunakan method reuseable create log activity (init swagger)
