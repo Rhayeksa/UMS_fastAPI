@@ -11,7 +11,7 @@
       <div class="card-body">
         <form
           id="form-login"
-          hx-post="/login"
+          hx-post="{{ hx_post }}"
           hx-encoding="json"
           hx-ext="json-enc"
           hx-swap="none"
@@ -26,16 +26,23 @@
               class="form-control"
               id="username"
               name="username"
+              minlength="3"
+              required
             />
           </div>
           <div class="col-12">
-            <label for="pass" class="form-label">Password</label>
-            <input
-              type="password"
-              class="form-control"
-              id="pass"
-              name="password"
-            />
+            <label for="password" class="form-label">Password</label>
+            <div class="input-group">
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                name="password"
+                required
+                minlength="8"
+              />
+              <span id="showPass" class="input-group-text" onclick="togglePassword(event)"><i class="fa-regular fa-eye"></i></span>
+            </div>
           </div>
           <div class="col-12 text-end">
             <button id="btn-submit" type="submit" class="btn btn-primary">
@@ -73,6 +80,18 @@
 {% block js %}
 <script src="{{ url_for('static', path='/htmx_2.0.11.min.js') }}"></script>
 <script src="{{ url_for('static', path='/htmx_ext_json-enc_2.0.1.js') }}"></script>
+
+<script>
+  togglePassword = async (e) => {
+    const pass = document.getElementById("password");
+    const showPass = document.getElementById("showPass");
+
+    pass.type = pass.type === "password" ? "text" : "password";
+    showPass.innerHTML = pass.type === "password" ? "<i class='fa-regular fa-eye'></i>" : "<i class='fa-regular fa-eye-slash'></i>";
+  }
+</script>
+
+
 <script>
   const btn_submit = document.getElementById("btn-submit");
   const spinner = document.getElementById("spinner-submit");
@@ -85,7 +104,7 @@
   handleFormAfter = async (e) => {
     const res = e.detail.xhr;
     const responseText = JSON.parse(res.responseText);
-    // console.log(res);
+    console.log(res);
 
     if (res.status === 200) {
       return;

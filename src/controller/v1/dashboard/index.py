@@ -4,7 +4,7 @@ from fastapi import APIRouter, Body, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 
 from src.config import NAV_ICON, NAV_TITLE, logger, templates
-from src.urls import v1_dashboard
+from src.urls import v1_ctrl_dashboard
 from src.util.v1.exception_handlers import http_code_500
 from src.util.v1.navbar_menu import f as nav_menu
 from src.util.v1.rate_limiter import limiter
@@ -15,7 +15,7 @@ router = APIRouter()
 
 
 @router.get(
-    path=v1_dashboard,
+    path=v1_ctrl_dashboard,
     response_class=HTMLResponse,
     include_in_schema=False,
 )

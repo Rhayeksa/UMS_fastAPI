@@ -7,7 +7,7 @@ from src.config import templates
 from src.logic.v1.gender.get_all import f as gender_get_all
 from src.logic.v1.role.get_all import f as role_get_all
 from src.logic.v1.user.get_all import f as user_get_all
-from src.urls import api_register, v1_prefix_auth, v1_register
+from src.urls import api_register, v1_prefix_auth, v1_ctrl_register
 from src.util.v1.exception_handlers import http_code_500
 from src.util.v1.rate_limiter import limiter
 from src.util.v1.timeout import timeout
@@ -17,7 +17,7 @@ router = APIRouter()
 
 
 @router.get(
-    path=v1_register,
+    path=v1_ctrl_register,
     response_class=HTMLResponse,
     include_in_schema=False,
 )

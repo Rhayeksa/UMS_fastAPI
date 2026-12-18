@@ -4,7 +4,7 @@ from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
 
 from src.config import NAV_ICON, NAV_TITLE, templates
-from src.urls import v1_user, v1_user_add
+from src.urls import v1_ctrl_user, v1_ctrl_user_add
 from src.util.v1.exception_handlers import http_code_500
 from src.util.v1.navbar_menu import f as nav_menu
 from src.util.v1.rate_limiter import limiter
@@ -12,7 +12,7 @@ from src.util.v1.rate_limiter import limiter
 router = APIRouter()
 
 @router.get(
-    path=v1_user,
+    path=v1_ctrl_user,
     response_class=HTMLResponse,
     include_in_schema=False,
 )
@@ -54,7 +54,7 @@ async def f(request: Request):
                     {"icon": "<i class='fa-solid fa-users me-2'></i>", "text": "Users"},
                 ],
                 "link": {
-                    "add": v1_user_add,
+                    "add": v1_ctrl_user_add,
                 },
                 "data": data,
                 # "data": [],

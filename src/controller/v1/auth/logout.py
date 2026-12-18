@@ -1,11 +1,13 @@
 from fastapi import APIRouter
 from fastapi.responses import RedirectResponse
 
+from src.urls import v1_ctrl_logout
+
 router = APIRouter()
 
 
 @router.get(
-    path="/logout",
+    path=v1_ctrl_logout,
     include_in_schema=False,
 )
 async def f():

@@ -76,7 +76,6 @@
                 class="form-control"
                 required
                 minlength="8"
-                data-toggle="password"
               />
               <span id="showPass" class="input-group-text" onclick="togglePassword()"><i class="fa-regular fa-eye"></i></span>
             </div>
@@ -156,12 +155,12 @@
 <script src="{{ url_for('static', path='/htmx_ext_json-enc_2.0.1.js') }}"></script>
 
 <script>
-  function togglePassword() {
-    const input = document.getElementById("password");
+  togglePassword = async (e) => {
+    const pass = document.getElementById("password");
     const showPass = document.getElementById("showPass");
 
-    input.type = input.type === "password" ? "text" : "password";
-    showPass.innerHTML = input.type === "password" ? "<i class='fa-regular fa-eye'></i>" : "<i class='fa-regular fa-eye-slash'></i>";
+    pass.type = pass.type === "password" ? "text" : "password";
+    showPass.innerHTML = pass.type === "password" ? "<i class='fa-regular fa-eye'></i>" : "<i class='fa-regular fa-eye-slash'></i>";
   }
 </script>
 
